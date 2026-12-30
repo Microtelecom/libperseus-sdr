@@ -53,7 +53,7 @@ for x in $RBS
 do
   # compute file length
   if [[ "$OSTYPE" == "darwin"* ]]; then
-    file_size=$(stat -f%k "$x")
+    file_size=$(stat -f%z "$x")
   else
     file_size=$(stat -c%s "$x")
   fi
@@ -128,7 +128,7 @@ echo -n "" > tmpfile
 for x in $RBS
 do
   if [[ "$OSTYPE" == "darwin"* ]]; then
-    file_size=$(stat -f%k "$x")
+    file_size=$(stat -f%z "$x")
   else
     file_size=$(stat -c%s "$x")
   fi
