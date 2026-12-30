@@ -405,7 +405,7 @@ int	perseus_firmware_download(perseus_descr *descr, char *fname)
 	// we assume that the device we have programmed is the last on list
     // in the same bus as it was prior to reenumeration
 	perseus_list[index].device = NULL;
-	num_devs = libusb_get_device_list(NULL, &list);
+	num_devs = libusb_get_device_list(g_libusb_context, &list);
 	for (i=0;i<num_devs;i++) {
 		struct libusb_device_descriptor usbdescr;
 		device = list[i];
